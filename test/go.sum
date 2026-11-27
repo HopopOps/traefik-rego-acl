@@ -179,6 +179,8 @@ github.com/tetratelabs/wazero v1.12.0 h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZ
 github.com/tetratelabs/wazero v1.12.0/go.mod h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=
 github.com/traefik/yaegi/v2 v2.0.0 h1:RHAyFFwaDfZ/d6ESJ+HT8HBGY2HEHTQiW6DX2f/egnM=
 github.com/traefik/yaegi/v2 v2.0.0/go.mod h1:ItVo1nYkts+QCuSdEc8/bfQ8t/RqX2UR2nhyb03QjD4=
+github.com/traefik/yaegi/v2 v2.0.1 h1:ytPaEkQqjyZsH6OM/LPMnNx8YRJnM4L8QmLFY1eNCfk=
+github.com/traefik/yaegi/v2 v2.0.1/go.mod h1:ItVo1nYkts+QCuSdEc8/bfQ8t/RqX2UR2nhyb03QjD4=
 github.com/valyala/fastjson v1.6.10 h1:/yjJg8jaVQdYR3arGxPE2X5z89xrlhS0eGXdv+ADTh4=
 github.com/valyala/fastjson v1.6.10/go.mod h1:e6FubmQouUNP73jtMLmcbxS6ydWIpOfhz34TSfO3JaE=
 github.com/vektah/gqlparser/v2 v2.5.64 h1:N32yM6hQ6Kd5RdjCCEJsUrbCebVoA9yLLMOIa88Mkk0=

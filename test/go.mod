@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/open-policy-agent/opa v1.23.0
-	github.com/traefik/yaegi/v2 v2.0.0
+	github.com/traefik/yaegi/v2 v2.0.1
 )
 
 require (
