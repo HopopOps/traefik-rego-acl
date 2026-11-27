@@ -2,9 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "packageRules": [
     {
+      "description": "Merge once the Woodpecker test pipeline passes.",
+      "matchPackageNames": ["*"],
+      "automerge": true
+    },
+    {
       "matchManagers": ["gomod"],
       "matchPackageNames": ["github.com/HopopOps/traefik-rego-acl"],
       "enabled": false
     }
-  ]
+  ],
+  "platformAutomerge": false
 }
