@@ -263,6 +263,24 @@ func TestEndToEnd(t *testing.T) {
 		anyAud.ServeHTTP(rec, req)
 		expect(what, rec.Code, c.want)
 	}
+	// An empty value removes the header, including what the client sent.
+	var seen http.Header
+	echo := http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) { seen = r.Header })
+	hdr, err := build(echo, "headers@file", "allow if true\n\nheaders[\"X-Gone\"] := \"\"\n\nheaders[\"X-Kept\"] := \"v\"", addr, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req = httptest.NewRequest("GET", "/", nil)
+	req.Header.Add("X-Gone", "forged")
+	req.Header.Add("X-Kept", "forged")
+	hdr.ServeHTTP(httptest.NewRecorder(), req)
+	if v, ok := seen["X-Gone"]; ok {
+		t.Errorf("X-Gone = %q, want absent", v)
+	}
+	if v := seen.Values("X-Kept"); len(v) != 1 || v[0] != "v" {
+		t.Errorf("X-Kept = %q, want [v]", v)
+	}
+
 	if _, err := build(next, "bad@file", "allow if true", addr, nil, map[string]string{"x": "file:///etc/passwd"}); err == nil {
 		t.Error("issuer with a file jwksURI was accepted")
 	}
