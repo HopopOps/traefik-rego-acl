@@ -235,6 +235,34 @@ func TestEndToEnd(t *testing.T) {
 	rec := httptest.NewRecorder()
 	stranger.ServeHTTP(rec, req)
 	expect("token from an issuer the middleware does not list", rec.Code, 403)
+
+	anyAud, err := build(next, "any-aud@file", `allow if data.lib.jwt.verified(input.token).sub == "vianney"`, addr, nil, map[string]string{idp.URL: idp.URL})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for what, c := range map[string]struct {
+		key  *ecdsa.PrivateKey
+		aud  any
+		want int
+	}{
+		"verified: string aud":      {key, "other", 200},
+		"verified: array aud":       {key, []string{"a", "b"}, 200},
+		"verified: no aud":          {key, nil, 200},
+		"verified: another key":     {other, "other", 403},
+		"verified: empty array aud": {key, []string{}, 403},
+	} {
+		cl := claims("", "admins")
+		if c.aud == nil {
+			delete(cl, "aud")
+		} else {
+			cl["aud"] = c.aud
+		}
+		req := httptest.NewRequest("GET", "/", nil)
+		req.Header.Set("Authorization", "Bearer "+token(t, c.key, cl))
+		rec := httptest.NewRecorder()
+		anyAud.ServeHTTP(rec, req)
+		expect(what, rec.Code, c.want)
+	}
 	if _, err := build(next, "bad@file", "allow if true", addr, nil, map[string]string{"x": "file:///etc/passwd"}); err == nil {
 		t.Error("issuer with a file jwksURI was accepted")
 	}

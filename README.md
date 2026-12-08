@@ -143,6 +143,9 @@ middleware of that Traefik pod. `timeout` caps what a request waits.
 - `data.lib.jwt.claims(token, aud)`: the payload of a token signed by an issuer listed in the
   middleware's `issuers` and issued for `aud`. Undefined otherwise. The JWKS is fetched on the
   first token of an issuer and cached for an hour, keyed by URL.
+- `data.lib.jwt.verified(token)`: the same without the audience check, for a policy that checks
+  `azp` or a list of audiences itself. Any token of a listed issuer passes, including one minted
+  for another client of the same realm.
 
 `lib` may use denied builtins. A `lib` function must never take a URL or a host from its
 caller or from unverified input: that would hand the network back to every policy.
@@ -222,7 +225,7 @@ deployment:
   additionalVolumes:
     - name: rego-acl
       image:
-        reference: quay.io/hopopops/traefik-rego-acl:v0.6.0
+        reference: quay.io/hopopops/traefik-rego-acl:v0.7.0
         pullPolicy: IfNotPresent
     - name: opa-socket
       emptyDir: {}
@@ -286,7 +289,7 @@ experimental:
   plugins:
     rego-acl:
       moduleName: github.com/HopopOps/traefik-rego-acl
-      version: v0.6.0
+      version: v0.7.0
 ```
 
 ## Tests
