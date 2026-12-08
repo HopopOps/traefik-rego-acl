@@ -363,7 +363,11 @@ func (a *acl) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 	for k, v := range res.Headers {
-		req.Header.Set(k, v)
+		if v == "" {
+			req.Header.Del(k)
+		} else {
+			req.Header.Set(k, v)
+		}
 	}
 	a.next.ServeHTTP(w, req)
 }

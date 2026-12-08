@@ -116,7 +116,7 @@ the one its first trusted proxy appended and are never reached.
 | Rule | Type | Effect |
 | --- | --- | --- |
 | `allow` | boolean | Anything but `true` denies |
-| `headers` | object of strings | Set on the request passed upstream, on allow |
+| `headers` | object of strings | Set on the request passed upstream, on allow; an empty value removes the header, client value included |
 | `status` | 400-599 | Replaces `denyStatus` |
 | `reason` | string | Body of the denial |
 
